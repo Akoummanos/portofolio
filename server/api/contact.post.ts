@@ -1,8 +1,19 @@
 import type { ContactBody } from '../utils/contact-guard'
 
+interface CloudflareEventContext {
+  cloudflare?: {
+    env?: Record<string, string | undefined>
+  }
+}
+
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig()
-  if (!config.resendApiKey || !config.contactFromEmail || !config.contactToEmail) {
+  const cloudflareEnv = (event.context as CloudflareEventContext).cloudflare?.env ?? {}
+  const resendApiKey = config.resendApiKey || cloudflareEnv.NUXT_RESEND_API_KEY
+  const contactFromEmail = config.contactFromEmail || cloudflareEnv.NUXT_CONTACT_FROM_EMAIL
+  const contactToEmail = config.contactToEmail || cloudflareEnv.NUXT_CONTACT_TO_EMAIL
+
+  if (!resendApiKey || !contactFromEmail || !contactToEmail) {
     throw createError({ statusCode: 500, statusMessage: 'Contact form is not configured' })
   }
 
@@ -21,12 +32,12 @@ export default defineEventHandler(async (event) => {
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${config.resendApiKey}`,
+      Authorization: `Bearer ${resendApiKey}`,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      from: config.contactFromEmail,
-      to: [config.contactToEmail],
+      from: contactFromEmail,
+      to: [contactToEmail],
       reply_to: payload.email,
       subject: `Portfolio contact - ${payload.name}`,
       text: `${payload.message}\n\n--\nFrom: ${payload.name} <${payload.email}>\nIP: ${ip}`,
