@@ -8,7 +8,7 @@
   >
     <header class="section-head about-head">
       <div class="about-head-text">
-        <div class="label" aria-label="Section 03 About · flight level 340">
+        <div class="label" aria-label="Section 02 About · flight level 340">
           <span>/ABOUT</span><span class="phase-code">· FL340</span>
         </div>
         <h2 id="about-title">Backend first, AI where it earns its keep.</h2>
@@ -218,6 +218,23 @@
   color: var(--text-secondary);
 }
 
+@media (max-width: 820px) {
+  .about-head {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .about-head-text {
+    max-width: 640px;
+  }
+
+  .about-portrait {
+    width: clamp(150px, 34vw, 220px);
+    order: -1;
+    justify-self: center;
+  }
+}
+
 .system-list {
   display: grid;
   gap: 12px;
@@ -250,14 +267,11 @@
   }
 
   .about-head {
-    grid-template-columns: 1fr;
     gap: 18px;
   }
 
   .about-portrait {
-    width: min(44vw, 150px);
-    order: -1;
-    justify-self: start;
+    width: clamp(132px, 40vw, 160px);
     box-shadow:
       0 0 0 5px color-mix(in srgb, var(--navy-line) 40%, transparent),
       0 16px 34px rgba(0, 0, 0, 0.26),

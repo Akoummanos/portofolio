@@ -161,7 +161,7 @@ const stackItems: StackItem[] = [
     aria-labelledby="stack-title"
   >
     <header class="section-head">
-      <div class="label" aria-label="Section 04 Stack · systems">
+      <div class="label" aria-label="Section 05 Stack · systems">
         <span>/STACK</span><span class="phase-code">· SYS</span>
       </div>
       <h2 id="stack-title">Stack I use.</h2>

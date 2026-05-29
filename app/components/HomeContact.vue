@@ -83,7 +83,7 @@ async function submit() {
     class="section content-shell mx-auto"
     aria-labelledby="contact-title"
   >
-    <div class="label" aria-label="Section 04 Contact · arrival">
+    <div class="label" aria-label="Section 06 Contact · arrival">
       <span>/CONTACT</span><span class="phase-code">· ARR</span>
     </div>
     <div class="contact-card">
@@ -177,7 +177,7 @@ async function submit() {
         >
         <a
           class="action"
-          href="https://github.com/akoumianakism"
+          href="https://github.com/akoummanos"
           target="_blank"
           rel="noreferrer"
           >github</a

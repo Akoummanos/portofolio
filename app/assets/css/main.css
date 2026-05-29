@@ -178,6 +178,22 @@ button:focus-visible {
   letter-spacing: 0.06em;
 }
 
+.pill-cv {
+  background: color-mix(in srgb, var(--bg-primary) 78%, transparent);
+  border-color: color-mix(in srgb, var(--green-accent) 36%, var(--navy-line));
+  color: var(--green-accent);
+  transition:
+    background 180ms var(--ease),
+    border-color 180ms var(--ease),
+    color 180ms var(--ease);
+}
+
+.pill-cv:hover {
+  background: color-mix(in srgb, var(--bg-hover) 76%, transparent);
+  border-color: color-mix(in srgb, var(--green-accent) 62%, transparent);
+  color: var(--green-soft);
+}
+
 .dot {
   width: 8px;
   height: 8px;
@@ -225,7 +241,8 @@ button:focus-visible {
     font-size: 12px;
   }
 
-  .pill-coords {
+  .pill-coords,
+  .pill-cv {
     flex-basis: 100%;
     justify-content: center;
   }

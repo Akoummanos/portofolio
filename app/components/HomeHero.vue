@@ -16,12 +16,15 @@
         <span class="pill secondary">
           <span class="dot dot-muted" aria-hidden="true" />Heraklion, Crete
         </span>
-        <span
-          class="pill pill-coords"
-          aria-label="Coordinates 35.34 north 25.14 east"
+        <a
+          class="pill pill-cv"
+          href="/cv/Akoumianakis_CV.pdf"
+          target="_blank"
+          rel="noopener"
+          aria-label="Show my CV"
         >
-          35.34°N · 25.14°E
-        </span>
+          Show my CV
+        </a>
       </div>
     </div>
   </section>

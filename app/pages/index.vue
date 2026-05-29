@@ -24,8 +24,8 @@ useHead({
     </ClientOnly>
 
     <HomeHero />
-    <HomeWork />
     <HomeAbout />
+    <HomeWork />
     <HomeExperience />
     <HomeStack />
     <HomeContact />

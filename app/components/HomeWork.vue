@@ -78,16 +78,16 @@ const projects: Project[] = [
 
 <template>
   <section
-    id="work"
+    id="projects"
     class="section content-shell mx-auto"
-    aria-labelledby="work-title"
+    aria-labelledby="projects-title"
   >
     <header class="section-head">
-      <div class="label" aria-label="Section 02 Work · cruise">
-        <span>/WORK</span><span class="phase-code">· CRZ</span>
+      <div class="label" aria-label="Section 03 Projects · cruise">
+        <span>/PROJECTS</span><span class="phase-code">· CRZ</span>
       </div>
-      <h2 id="work-title">Selected work</h2>
-      <p>Four production systems shipped in the last 18 months.</p>
+      <h2 id="projects-title">Selected projects</h2>
+      <p>Three production systems shipped in the last 18 months.</p>
     </header>
 
     <div class="work-list">

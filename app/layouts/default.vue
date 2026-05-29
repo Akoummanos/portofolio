@@ -2,8 +2,8 @@
 const route = useRoute();
 
 const navLinks = [
-  { label: "work", to: "/#work" },
   { label: "about", to: "/#about" },
+  { label: "projects", to: "/#projects" },
   { label: "contact", to: "/#contact" },
   { label: "blog", to: "/blog" },
 ];
@@ -44,10 +44,7 @@ const isCurrent = (to: string) =>
       <slot />
     </main>
 
-    <footer class="site-footer mx-auto">
-      <span>© {{ new Date().getFullYear() }} Emmanouil Akoumianakis</span>
-      <span>akoum.dev</span>
-    </footer>
+    <AppFooter />
   </div>
 </template>
 
@@ -119,24 +116,8 @@ main {
   z-index: 2;
 }
 
-.site-footer {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  width: min(100% - 32px, 720px);
-  margin-top: 96px;
-  padding: 24px 0 32px;
-  border-top: 1px solid color-mix(in srgb, var(--border) 74%, transparent);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-mono);
-}
-
 @media (max-width: 620px) {
-  .nav-inner,
-  .site-footer {
+  .nav-inner {
     width: min(100% - 24px, 720px);
   }
 
@@ -159,8 +140,7 @@ main {
 }
 
 @media (max-width: 430px) {
-  .nav-inner,
-  .site-footer {
+  .nav-inner {
     width: min(100% - 20px, 720px);
   }
 
