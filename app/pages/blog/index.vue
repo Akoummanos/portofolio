@@ -1,12 +1,11 @@
 <script setup lang="ts">
-useHead({
-  title: 'Blog — akoum.dev',
-  meta: [
-    {
-      name: 'description',
-      content: 'Working notes from things I build and ship.',
-    },
-  ],
+const title = 'Blog'
+const description = 'Working notes from backend, AI, product, and operations systems I build and ship.'
+
+usePortfolioSeo({
+  title,
+  description,
+  path: '/blog',
 })
 
 const { data: posts } = await useAsyncData('blog-posts', () =>
@@ -31,6 +30,31 @@ const filteredPosts = computed(() => {
 })
 
 const formatDate = (iso: string) => iso.slice(0, 7)
+
+useJsonLd(computed(() => ({
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'akoum.dev Blog',
+  description,
+  url: absoluteUrl('/blog'),
+  author: {
+    '@type': 'Person',
+    name: 'Emmanouil Akoumianakis',
+    url: getSiteUrl(),
+  },
+  blogPost: (posts.value ?? []).map(post => ({
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    url: absoluteUrl(post.path),
+    datePublished: post.date,
+    author: {
+      '@type': 'Person',
+      name: 'Emmanouil Akoumianakis',
+      url: getSiteUrl(),
+    },
+  })),
+})))
 </script>
 
 <template>

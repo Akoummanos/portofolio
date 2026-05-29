@@ -3,7 +3,9 @@ title: When Google Forms stops scaling, build the boring real-time system
 description: Spreadsheets break the moment an event goes live. I designed, built, and coordinated a real-time registration system for TEDxUniversityOfCrete — treating registration as state, not rows, and leading a junior team through every phase.
 tag: OPS
 date: 2026-05-28
+updated: 2026-05-28
 readTime: 04 min
+image: /images/ithaka/Slide1.jpeg
 topics:
   - ops
   - product

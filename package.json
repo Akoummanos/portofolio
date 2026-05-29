@@ -2,8 +2,13 @@
   "name": "portofolio",
   "type": "module",
   "private": true,
+  "engines": {
+    "node": "24.11.1"
+  },
   "scripts": {
+    "prebuild": "npm rebuild better-sqlite3",
     "build": "nuxt build",
+    "predev": "npm rebuild better-sqlite3",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",

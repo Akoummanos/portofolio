@@ -9,9 +9,37 @@ if (!post.value) {
   throw createError({ statusCode: 404, statusMessage: 'Post not found' })
 }
 
-useHead({
-  title: `${post.value.title} — akoum.dev`,
-  meta: [{ name: 'description', content: post.value.description }],
+usePortfolioSeo({
+  title: post.value.title,
+  description: post.value.description,
+  path: route.path,
+  type: 'article',
+  image: post.value.image ?? '/personal/me.jpg',
+  publishedTime: post.value.date,
+  modifiedTime: post.value.updated ?? post.value.date,
+  tags: post.value.topics,
+})
+
+useJsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.value.title,
+  description: post.value.description,
+  image: absoluteUrl(post.value.image ?? '/personal/me.jpg'),
+  url: absoluteUrl(route.path),
+  datePublished: post.value.date,
+  dateModified: post.value.updated ?? post.value.date,
+  keywords: post.value.topics,
+  author: {
+    '@type': 'Person',
+    name: 'Emmanouil Akoumianakis',
+    url: getSiteUrl(),
+  },
+  publisher: {
+    '@type': 'Person',
+    name: 'Emmanouil Akoumianakis',
+    url: getSiteUrl(),
+  },
 })
 
 const formatDate = (iso: string) => iso.slice(0, 10)

@@ -3,14 +3,40 @@ import { useMediaQuery } from "@vueuse/core";
 
 const isCompactViewport = useMediaQuery("(max-width: 900px)");
 
-useHead({
-  title: "Emmanouil Akoumianakis — Backend & AI Engineer",
-  meta: [
-    {
-      name: "description",
-      content:
-        "Backend and AI engineer in Heraklion, Crete. Production systems, pricing platforms, RAG pipelines, conversational agents, and event platforms.",
-    },
+const title = "Emmanouil Akoumianakis";
+const description =
+  "Backend and AI engineer in Heraklion, Crete. Production systems, pricing platforms, RAG pipelines, conversational agents, and event platforms.";
+
+usePortfolioSeo({
+  title,
+  description,
+  path: "/",
+});
+
+useJsonLd({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Emmanouil Akoumianakis",
+  url: getSiteUrl(),
+  image: absoluteUrl("/personal/me.jpg"),
+  jobTitle: "Backend & AI Engineer",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Heraklion",
+    addressRegion: "Crete",
+    addressCountry: "GR",
+  },
+  sameAs: [
+    "https://linkedin.com/in/akoumianakism",
+    "https://github.com/akoummanos",
+  ],
+  knowsAbout: [
+    "Backend engineering",
+    "AI systems",
+    "RAG pipelines",
+    "Conversational agents",
+    "Event platforms",
+    "Pricing platforms",
   ],
 });
 </script>
